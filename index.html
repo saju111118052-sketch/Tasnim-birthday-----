@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Tasnim!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2fe;
+            --neon-pink: #ff007f;
+            --soft-pink: #ffccff;
+        }
+
+        body {
+            background-color: #020202;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Initial Screen Neon Look */
+        .neon-title {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        #year-counter {
+            font-size: 4.5rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .intro-subtext {
+            font-size: 1.8rem;
+            margin: 10px;
+            color: #f0f0f0;
+        }
+
+        /* Gift Box */
+        .gift-container {
+            margin-top: 40px;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            font-size: 100px;
+            filter: drop-shadow(0 0 20px var(--neon-pink));
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Message Card Aesthetic */
+        .wish-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 500px;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.15);
+            animation: cardFadeIn 1.5s ease;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wish-list {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: var(--soft-pink);
+            text-shadow: 0 0 5px #ff66cc;
+            text-align: center;
+        }
+
+        .wish-list p {
+            margin: 15px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        /* Game Buttons */
+        .test-group {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .test-btn {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            padding: 8px 18px;
+            color: white;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .test-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .hidden { display: none; }
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: -1; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgParticles"></canvas>
+
+    <div id="intro-screen">
+        <div class="neon-title">10:03:<span id="year-counter">2008</span></div>
+        <p class="intro-subtext">Happy Birthday My Jamalpuira Bestie ✨</p>
+        <p style="color: #ff99cc; font-size: 1.3rem;">Thukku Mun er bestie 🎁</p>
+        
+        <div class="gift-container" onclick="revealSurprise()">
+            <div class="gift-box">🎁</div>
+            <p style="font-family: sans-serif; font-size: 0.8rem; letter-spacing: 1px; opacity: 0.8;">Tap to open the magic!</p>
+        </div>
+    </div>
+
+    <div id="surprise-section" class="hidden">
+        <h1 class="neon-title" style="font-size: 2.5rem; margin-bottom: 20px;">🎉 Happy Birthday Tasnim! 🎈</h1>
+        
+        <div class="wish-card">
+            <div class="wish-list">
+                <p>শুভ জন্মদিন তাসনিম! 🎂</p>
+                <p>তোর মতো এক পিস ফ্রেন্ড পাওয়া ভাগ্যের ব্যাপার। 😂</p>
+                <p>দোয়া করি তোর দিনগুলো হাসিখুশিতে কাটুক। ✨</p>
+                <p>সবসময় পাশে থাকিস, পাগলি একটা! ❤️</p>
+                <p>তোর সব আবদার যেন পূরণ হয়! 🎈</p>
+                <p>জামালপুইরা বেস্টি আমার, সারাজীবন এইভাবেই জ্বালিয়ে যাস! 😂</p>
+                <p>তোর হাসিমাখা মুখটা যেন সবসময় এমনই থাকে। 🥂</p>
+                <p>তুই আমার সেই বন্ধু যার সাথে কথা না বললে দিনটাই অসম্পূর্ণ। 🌸</p>
+                <p>থুক্কু মুনের বেস্টি হওয়ার জন্য তোকে স্পেশাল ট্রিট দিতেই হবে! 🎁</p>
+                <p>হয়তো আমাদের প্রতিদিন কথা হয় না, কিন্তু তুই সবসময় আমার দোয়ায় আছিস। ✨</p>
+                <p>তুই যখন হাসিস, পৃথিবীটা একটু বেশি সুন্দর মনে হয়। ❤️</p>
+                <p>তোর সব না বলা কষ্টগুলো যেন হাসিতে পরিণত হয়। 🌸</p>
+                <p>থুক্কু মুনের বেস্টি হওয়ার জন্য তোকে আজকে অনেকগুলো ভার্চুয়াল হাগ! 🤗</p>
+                <p>তুই আছিস বলেই আমার দিনগুলো একটু বেশি রঙিন। লাভ ইউ দোস্ত! ❤️</p>
+            </div>
+
+            <div class="test-group">
+                <button class="test-btn" onclick="alert('তোর সব স্বপ্ন সত্যি হোক তাসনিম! ✨')">Luck Test</button>
+                <button class="test-btn" onclick="alert('তোর জন্য এক বালতি ভালোবাসা আর দোয়া! ❤️')">Love Test</button>
+                <button class="test-btn" onclick="alert('আগামী দিনগুলো তোর হাসির শব্দে মুখরিত হোক! 😊')">Future Test</button>
+                <button class="test-btn" onclick="alert('সারা জীবন এইভাবেই আমার পাশে থাকিস পাগলটা! 🫂')">Bond Test</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music">
+        <source src="https://raw.githubusercontent.com/saju111118052-sketch/Tasnim-birthday-----/main/bestie.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // 1. Year Counter
+        let currentYear = 2008;
+        const yearBox = document.getElementById('year-counter');
+        const interval = setInterval(() => {
+            if (currentYear >= 2026) clearInterval(interval);
+            else { currentYear++; yearBox.innerText = currentYear; }
+        }, 120);
+
+        // 2. Neon Background Particles
+        const canvas = document.getElementById('bgParticles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        function init() { for (let i = 0; i < 80; i++) particles.push(new Particle()); }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        init(); animate();
+
+        // 3. Open Surprise
+        function revealSurprise() {
+            document.getElementById('bg-music').play().catch(e => console.log("Audio Play Blocked"));
+            
+            // Celebration Confetti
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#00f2fe', '#ff007f', '#ffffff'] });
+
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('surprise-section').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
